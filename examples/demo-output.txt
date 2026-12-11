@@ -1,0 +1,53 @@
+== 1. Discrete posterior: two hypotheses ==
+priors [0.5, 0.5], likelihoods [0.9, 0.1] -> posterior [0.9000, 0.1000]
+
+== 2. Sequential log-odds updating ==
+prior P(H) = 0.10; evidence LRs: 4 (for), 4 (for), 0.25 (against)
+  step 0: P(H) = 0.1000
+  step 1: P(H) = 0.3077
+  step 2: P(H) = 0.6400
+  step 3: P(H) = 0.3077
+  (LRs multiply to 4, so we end where one LR=4 step would land)
+
+== 3. Base-rate fallacy: the medical test ==
+prevalence 1%, sensitivity 99%, specificity 95%
+natural frequencies per 10000: TP=99, FP=495, FN=1, TN=9405
+P(sick | positive) = 99/(99+495) = 0.1667
+P(healthy | negative) = 0.9999, LR+ = 19.80, LR- = 0.0105
+same test, PPV as prevalence (base rate) grows:
+  prevalence 0.001 -> PPV 0.0194
+  prevalence 0.010 -> PPV 0.1667
+  prevalence 0.050 -> PPV 0.5103
+  prevalence 0.100 -> PPV 0.6875
+  prevalence 0.500 -> PPV 0.9519
+
+== 4. Beta-Binomial conjugate prior ==
+prior Beta(2, 2) mean 0.5000; observe 7 successes, 3 failures
+posterior Beta(9, 5) mean 0.6429 (= 9/14), mode 0.6667 (= 8/12), variance 0.015306
+posterior predictive P(next success) = 0.6429
+
+== 5. Normal-Normal conjugate prior (known observation variance) ==
+prior N(0, 1), data [1.8, 2.2, 1.9, 2.1], observation variance 1
+posterior mean 1.6000, variance 0.2000 (= 1/5)
+predictive for next observation: mean 1.6000, variance 1.2000
+
+== 6. Gaussian naive Bayes on seeded synthetic data ==
+train n=400 (seed 42), test n=400 (seed 7)
+class means: [-1.420, -1.121] vs [1.590, 1.092]
+train accuracy 0.9700, test accuracy 0.9625
+
+== 7. Calibration of the naive Bayes probabilities (test set) ==
+Brier score 0.0269 (always-50% baseline = 0.2500)
+log loss    0.1017
+ECE (10 bins) 0.0177
+bin        n   mean forecast   event rate
+[0.0, 0.1)  182   0.0057          0.0055
+[0.1, 0.2)   12   0.1468          0.1667
+[0.2, 0.3)    3   0.2657          0.3333
+[0.3, 0.4)    5   0.3514          0.6000
+[0.4, 0.5)    5   0.4250          0.8000
+[0.5, 0.6)    2   0.5322          1.0000
+[0.6, 0.7)    5   0.6837          1.0000
+[0.7, 0.8)    5   0.7444          0.8000
+[0.8, 0.9)   10   0.8454          0.9000
+[0.9, 1.0)  171   0.9892          0.9883
